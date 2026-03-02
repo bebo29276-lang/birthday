@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Birthday Surprise 🎂</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    font-family:Arial, sans-serif;
+    color:white;
+    text-align:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    transition:2s;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:gold;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{ transform:scale(1.1); }
+
+.hidden{ display:none; }
+
+/* Countdown */
+#countdown{
+    font-size:100px;
+    animation:zoom 1s infinite;
+}
+@keyframes zoom{
+    0%{transform:scale(0.8);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(0.8);}
+}
+
+/* Cake */
+.cake{
+    margin:20px auto;
+    width:200px;
+    height:120px;
+    background:#5c2c06;
+    border-radius:10px;
+    position:relative;
+}
+.icing{
+    position:absolute;
+    top:-20px;
+    width:200px;
+    height:40px;
+    background:pink;
+    border-radius:50%;
+    display:none;
+}
+.candle{
+    position:absolute;
+    top:-50px;
+    left:90px;
+    width:20px;
+    height:50px;
+    background:white;
+}
+.flame{
+    position:absolute;
+    top:-20px;
+    left:4px;
+    width:12px;
+    height:20px;
+    background:orange;
+    border-radius:50%;
+    display:none;
+    box-shadow:0 0 25px orange;
+}
+
+/* Greeting Card */
+.card{
+    width:320px;
+    height:260px;
+    perspective:1200px;
+    margin:20px auto;
+}
+.card-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:transform 1.2s ease-in-out;
+    transform-style:preserve-3d;
+}
+.card.open .card-inner{
+    transform:rotateY(180deg);
+}
+.card-front, .card-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:12px;
+}
+.card-front{
+    background:crimson;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+.card-back{
+    background:white;
+    color:black;
+    transform:rotateY(180deg);
+    padding:15px;
+    overflow:auto;
+}
+.photo{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    display:block;
+    margin:10px auto;
+}
+.signature{
+    margin-top:15px;
+    font-style:italic;
+    color:darkred;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="WhatsApp Audio 2026-03-02 at 5.25.24 PM.mpeg"></audio>
+
+<div id="countdown">3</div>
+
+<div id="unlock" class="hidden">
+    <h2>✨ Unlock a Special Surprise ✨</h2>
+    <button onclick="showCake()">NEXT</button>
+</div>
+
+<div id="cakeSection" class="hidden">
+    <div class="cake">
+        <div class="icing" id="icing"></div>
+        <div class="candle">
+            <div class="flame" id="flame"></div>
+        </div>
+    </div>
+    <button onclick="lightCandle()">Light the Candle 🕯</button>
+    <div id="msg" class="hidden">
+        <h2>🎉 Happy Birthday Sir Jii 🎉</h2>
+        <button onclick="showCard()">NEXT</button>
+    </div>
+</div>
+
+<div id="cardSection" class="hidden">
+    <div class="card" id="card">
+        <div class="card-inner">
+            <div class="card-front">
+                🎁 Birthday Greeting Card
+            </div>
+            <div class="card-back">
+                <img src="sirjii.png" class="photo">
+                <b>HAPPY BIRTHDAY, SIR JII!</b><br><br>
+                YOU DESERVE ALL THE HAPPINESS, LOVE AND SMILE IN THE WORLD TODAY AND ALWAYS. 
+                YOU HAVE THIS SPECIAL WAY OF MAKING EVERYTHING AROUND YOU BRIGHTER, 
+                YOUR SMILE, YOUR KINDNESS AND THE WAY YOU MAKE TRULY CARED FOR. 
+                I HOPE YOUR DAY IS FILLED WITH LAUGHTER, SURPRISES, 
+                AND MOMENTS THAT MAKE YOUR HEART HAPPY.
+                <div class="signature">— From Bushra 💛</div>
+            </div>
+        </div>
+    </div>
+    <button onclick="openCard()">Open</button>
+    <button id="finalNext" class="hidden" onclick="closeEverything()">NEXT</button>
+</div>
+
+<script>
+
+/* Countdown */
+let count=3;
+let cd=document.getElementById("countdown");
+let unlock=document.getElementById("unlock");
+
+let timer=setInterval(()=>{
+    count--;
+    if(count>0){
+        cd.textContent=count;
+    }else{
+        clearInterval(timer);
+        cd.style.display="none";
+        confetti();
+        unlock.classList.remove("hidden");
+    }
+},1000);
+
+function showCake(){
+    unlock.classList.add("hidden");
+    document.getElementById("cakeSection").classList.remove("hidden");
+}
+
+function lightCandle(){
+    document.getElementById("icing").style.display="block";
+    document.getElementById("flame").style.display="block";
+    document.getElementById("msg").classList.remove("hidden");
+    document.getElementById("music").play();
+    confetti();
+}
+
+function showCard(){
+    document.getElementById("cakeSection").classList.add("hidden");
+    document.getElementById("cardSection").classList.remove("hidden");
+}
+
+function openCard(){
+    document.getElementById("card").classList.add("open");
+    document.getElementById("finalNext").classList.remove("hidden");
+}
+
+function closeEverything(){
+    document.getElementById("card").classList.remove("open");
+    document.body.style.opacity="0";
+    setTimeout(()=>{
+        window.close();
+    },2000);
+}
+
+function confetti(){
+    for(let i=0;i<80;i++){
+        let c=document.createElement("div");
+        c.style.position="fixed";
+        c.style.width="6px";
+        c.style.height="6px";
+        c.style.background="hsl("+Math.random()*360+"deg,100%,50%)";
+        c.style.top="0";
+        c.style.left=Math.random()*100+"vw";
+        c.style.animation="fall 3s linear forwards";
+        document.body.appendChild(c);
+    }
+}
+
+let style=document.createElement("style");
+style.innerHTML=`
+@keyframes fall{
+    to{transform:translateY(100vh);opacity:0;}
+}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
